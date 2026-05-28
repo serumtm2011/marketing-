@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TM SERUM | Pestañas Fuertes y Mirada de Impacto</title>
+    <!-- Fuentes Corporativas -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos Dinámicos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           🎨 DIRECCIÓN DE ARTE (CSS3 MINIMALISTA)
+           ========================================== */
+        :root {
+            --rosa-pastel: #FFF0F5;
+            --rosa-principal: #FFC0CB;
+            --negro-profundo: #1A1A1A;
+            --negro-suave: #333333;
+            --dorado: #D4AF37;
+            --blanco: #FFFFFF;
+            --gris-claro: #F9F9F9;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 15px 35px rgba(212, 175, 55, 0.12);
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Montserrat', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-secondary);
+            color: var(--negro-suave);
+            background-color: var(--blanco);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-primary); color: var(--negro-profundo); }
+
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        /* Herramienta de descarga interna */
+        .download-bar {
+            background-color: var(--negro-profundo);
+            color: var(--blanco);
+            padding: 0.8rem;
+            text-align: center;
+            font-family: var(--font-primary);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2000;
+        }
+        .btn-download {
+            background-color: var(--dorado);
+            color: var(--negro-profundo);
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+        .btn-download:hover { background-color: var(--blanco); }
+
+        /* --- BOTONES --- */
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            font-family: var(--font-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary { background-color: var(--negro-profundo); color: var(--blanco); }
+        .btn-primary:hover {
+            background-color: var(--dorado);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(214, 175, 55, 0.3);
+        }
+        .btn-secondary { background-color: transparent; color: var(--negro-profundo); border: 2px solid var(--negro-profundo); }
+        .btn-secondary:hover { background-color: var(--negro-profundo); color: var(--blanco); transform: translateY(-3px); }
+        .btn-gold { background-color: var(--dorado); color: var(--blanco); }
+        .btn-gold:hover { background-color: var(--negro-profundo); transform: translateY(-3px); }
+
+        /* --- LOGO ESTILIZADO TM --- */
+        .brand-logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .logo-svg { width: 45px; height: 45px; }
+
+        /* --- HEADER & NAVEGACIÓN --- */
+        .main-header {
+            position: fixed;
+            top: 45px;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.02);
+            transition: var(--transition-smooth);
+        }
+        .main-header.scrolled { top: 0; box-shadow: 0 5px 25px rgba(0,0,0,0.05); }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+        .nav-menu { display: flex; gap: 2rem; }
+        .nav-link {
+            text-decoration: none;
+            color: var(--negro-suave);
+            font-family: var(--font-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background-color: var(--dorado); transition: var(--transition-smooth);
+        }
+        .nav-link:hover, .nav-link.active { color: var(--dorado); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- HERO PRINCIPAL --- */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--rosa-pastel) 0%, #FFFFFF 100%);
+            display: flex;
+            align-items: center;
+            padding-top: 140px;
+        }
+        .hero-container { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 4rem; }
+        .hero-title { font-size: 3.8rem; line-height: 1.15; margin-bottom: 1.5rem; font-weight: 700; }
+        .hero-subtitle { font-size: 1.3rem; color: var(--negro-suave); margin-bottom: 2.5rem; font-weight: 300; }
+        .hero-buttons { display: flex; gap: 1.5rem; }
+        
+        /* Contenedor Producto Real Imagen 2 */
+        .hero-image-container { display: flex; justify-content: center; align-items: center; }
+        .product-display-blob {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .circle-bg {
+            position: absolute; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(255,192,203,0.7) 0%, rgba(254,240,245,0.2) 70%);
+            border-radius: 43% 57% 62% 38% / 45% 40% 60% 55%;
+            animation: morphBlob 10s ease-in-out infinite alternate;
+        }
+        .serum-render-svg {
+            z-index: 5; width: 220px; height: auto;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1));
+            animation: floatProduct 4s ease-in-out infinite;
+        }
+
+        /* --- QUIÉNES SOMOS --- */
+        .about-section { padding: 8rem 0; background-color: var(--blanco); }
+        .section-title-container { text-align: center; margin-bottom: 5rem; }
+        .section-tag { color: var(--dorado); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 600; display: block; }
+        .section-title { font-size: 2.5rem; margin-top: 0.5rem; }
+        .title-line { width: 50px; height: 3px; background-color: var(--dorado); margin: 1rem auto 0; }
+        
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.5rem; }
+        .about-card {
+            background-color: var(--blanco); padding: 3.5rem 2rem; border-radius: 24px;
+            box-shadow: var(--shadow-soft); border: 1px solid rgba(255, 192, 203, 0.2);
+            transition: var(--transition-smooth); text-align: center; position: relative; overflow: hidden;
+        }
+        .about-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(to right, var(--rosa-principal), var(--dorado));
+            transform: scaleX(0); transform-origin: left; transition: var(--transition-smooth);
+        }
+        .about-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-medium); }
+        .about-card:hover::before { transform: scaleX(1); }
+        
+        .card-icon {
+            width: 75px; height: 75px; background-color: var(--rosa-pastel); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; margin: 0 auto 1.8rem;
+            transition: var(--transition-smooth);
+        }
+        .card-icon i { font-size: 1.8rem; color: var(--negro-profundo); transition: var(--transition-smooth); }
+        .about-card:hover .card-icon { background-color: var(--negro-profundo); }
+        .about-card:hover .card-icon i { color: var(--dorado); transform: rotateY(360deg); }
+
+        .values-list { list-style: none; text-align: left; display: inline-block; }
+        .values-list li { font-size: 0.95rem; margin-bottom: 0.7rem; display: flex; align-items: center; gap: 10px; }
+        .values-list li i { color: var(--dorado); }
+
+        /* --- PRODUCTOS & PRECIOS (COTIZADOR LOCALSTORAGE) --- */
+        .product-section { padding: 8rem 0; background-color: var(--gris-claro); }
+        .products-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; }
+        .product-card {
+            background-color: var(--blanco); border-radius: 24px; overflow: hidden;
+            box-shadow: var(--shadow-soft); transition: var(--transition-smooth);
+            display: flex; flex-direction: column; border: 1px solid rgba(0,0,0,0.01);
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-medium); }
+        .product-img-wrapper { background: linear-gradient(180deg, var(--rosa-pastel) 0%, #FFFFFF 100%); padding: 3rem; display: flex; justify-content: center; }
+        .product-info { padding: 2.5rem 2rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 1.5rem; border-top: 1px solid #F0F0F0; }
+        .product-price { font-family: var(--font-primary); font-size: 1.6rem; font-weight: 700; }
+
+        .cart-summary-box {
+            background-color: var(--blanco); border-radius: 24px; padding: 2.5rem;
+            margin-top: 4rem; box-shadow: var(--shadow-soft); border: 2px dashed var(--rosa-principal);
+        }
+        .cart-title-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid #EEE; padding-bottom: 1rem; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; }
+        .cart-item button { background: none; border: none; color: #CC0000; cursor: pointer; }
+
+        /* --- PUNTOS DE VENTA --- */
+        .stores-section { padding: 8rem 0; background-color: var(--blanco); }
+        .stores-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+        .store-card { background-color: var(--gris-claro); padding: 2.5rem; border-radius: 20px; transition: var(--transition-smooth); }
+        .store-card:hover { border-color: var(--rosa-principal); background-color: var(--blanco); box-shadow: var(--shadow-soft); transform: translateY(-5px); }
+        .store-card i { font-size: 2rem; color: var(--dorado); margin-bottom: 1.5rem; }
+
+        /* --- CONTACTO --- */
+        .contact-section { padding: 8rem 0; background: linear-gradient(135deg, #FFFFFF 0%, var(--rosa-pastel) 100%); }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+        .contact-form { background-color: var(--blanco); padding: 3rem; border-radius: 24px; box-shadow: var(--shadow-soft); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-control { width: 100%; padding: 1rem; border: 1px solid #EAEAEA; background-color: var(--gris-claro); border-radius: 12px; }
+        .form-control:focus { outline: none; border-color: var(--dorado); background-color: var(--blanco); }
+
+        /* --- FOOTER --- */
+        footer { background-color: var(--negro-profundo); color: rgba(255,255,255,0.7); padding: 3rem 0; text-align: center; border-top: 3px solid var(--dorado); }
+
+        /* --- ANIMACIONES --- */
+        @keyframes morphBlob { 0% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; } 100% { border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%; } }
+        @keyframes floatProduct { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-12px) rotate(1deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .hero-container, .contact-wrapper { grid-template-columns: 1fr; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .mobile-toggle { display: block; }
+            .nav-menu {
+                position: fixed; top: 120px; left: -100%; width: 100%; height: 100vh;
+                background-color: var(--blanco); flex-direction: column; padding: 4rem 0; gap: 2.5rem; transition: 0.4s;
+            }
+            .nav-menu.open { left: 0; }
+            .main-header.scrolled .nav-menu { top: 75px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DESCARGA DIRECTA DE ARCHIVO -->
+    <div class="download-bar">
+        <span>⚙️ Modo Desarrollador Activo: Generar entregable final local</span>
+        <button class="btn-download" onclick="descargarHTML()"><i class="fa-solid fa-file-arrow-down"></i> Descargar index.html</button>
+    </div>
+
+    <!-- 1. HEADER & NAVEGACIÓN -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Render Logotipo Basado en Imagen 1 -->
+            <div class="brand-logo-wrapper" onclick="window.scrollTo(0,0)">
+                <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="48" fill="#FFF0F5" stroke="#FFC0CB" stroke-width="2"/>
+                    <text x="35" y="65" font-family="Poppins" font-size="42" font-weight="700" fill="#1A1A1A">T</text>
+                    <text x="60" y="65" font-family="Poppins" font-size="42" font-weight="300" fill="#D4AF37">M</text>
+                    <path d="M45 35 C55 25, 70 35, 75 40" stroke="#1A1A1A" stroke-width="2" fill="none"/>
+                    <line x1="55" y1="30" x2="52" y2="25" stroke="#1A1A1A" stroke-width="1.5"/>
+                    <line x1="65" y1="32" x2="66" y2="26" stroke="#1A1A1A" stroke-width="1.5"/>
+                </svg>
+                <h2 style="font-family: var(--font-primary); font-size: 1.4rem; letter-spacing: 1px;">TM <span style="font-weight: 300; color: var(--dorado);">SERUM</span></h2>
+            </div>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="#inicio" class="nav-link active">Inicio</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <a href="#producto" class="nav-link">Producto</a>
+                <a href="#precio" class="nav-link">Precio</a>
+                <a href="#puntos" class="nav-link">Punto de Venta</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#producto" class="btn btn-primary btn-header" style="padding: 0.6rem 1.5rem; font-size: 0.75rem;">compra nuestro producto</a>
+                <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO PRINCIPAL -->
+        <section id="inicio" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Todo lo que tus pestañas necesitan</h1>
+                    <p class="hero-subtitle">TM pestañas fuertes, mirada de impacto.</p>
+                    <div class="hero-buttons">
+                        <a href="#producto" class="btn btn-secondary">Ver Producto</a>
+                        <a href="#contacto" class="btn btn-gold">Solicitar producto</a>
+                    </div>
+                </div>
+                <!-- Render Envase Basado en Imagen 2 -->
+                <div class="hero-image-container">
+                    <div class="product-display-blob">
+                        <div class="circle-bg"></div>
+                        <svg class="serum-render-svg" viewBox="0 0 120 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="110" width="45" height="170" rx="12" fill="#FFC0CB"/>
+                            <rect x="20" y="110" width="45" height="170" rx="12" fill="url(#lightGloss)" opacity="0.4"/>
+                            <text x="42" y="180" fill="#1A1A1A" font-family="Poppins" font-size="14" font-weight="700" text-anchor="middle">TM</text>
+                            <text x="42" y="195" fill="#D4AF37" font-family="Montserrat" font-size="6" letter-spacing="1" text-anchor="middle">pestañas fuertes</text>
+                            <rect x="78" y="130" width="18" height="150" rx="9" fill="#FFC0CB" transform="rotate(-15 78 130)"/>
+                            <path d="M35 110 L35 40 L40 40 L40 110" fill="#1A1A1A"/>
+                            <path d="M40 40 L55 20" stroke="#D4AF37" stroke-width="2"/>
+                            <circle cx="55" cy="20" r="2" fill="#D4AF37"/>
+                            <defs>
+                                <linearGradient id="lightGloss" x1="20" y1="110" x2="65" y2="110" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="white" stop-opacity="0.8"/>
+                                    <stop offset="0.3" stop-color="white" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. QUIÉNES SOMOS -->
+        <section id="nosotros" class="about-section reveal">
+            <div class="container">
+                <div class="section-title-container">
+                    <span class="section-tag">Tratamiento e Innovación</span>
+                    <h2 class="section-title">Quiénes Somos</h2>
+                    <div class="title-line"></div>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="card-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <h3>Historia</h3>
+                        <p>Nacimos del desarrollo biotecnológico enfocado en la salud ocular, aislando péptidos naturales para crear un estimulador folicular ultra efectivo y limpio de químicos pesados.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3>Misión</h3>
+                        <p>Brindar una alternativa clínicamente testeada para el crecimiento y engrosamiento real de las pestañas, garantizando resultados sin comprometer la salud del ojo.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon"><i class="fa-solid fa-eye"></i></div>
+                        <h3>Visión</h3>
+                        <p>Liderar el sector de cosmética avanzada a nivel hispanohablante, posicionando a TM SERUM como el sinónimo indiscutible de miradas con impacto natural.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon"><i class="fa-solid fa-heart"></i></div>
+                        <h3>Valores</h3>
+                        <ul class="values-list">
+                            <li><i class="fa-solid fa-check"></i> Cruelty Free certificado</li>
+                            <li><i class="fa-solid fa-check"></i> Hipoalergénico real</li>
+                            <li><i class="fa-solid fa-check"></i> Transparencia orgánica</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PRODUCTOS & 5. PRECIOS -->
+        <section id="producto" class="product-section reveal">
+            <div class="container">
+                <div id="precio" class="section-title-container">
+                    <span class="section-tag">Resultados Clínicos</span>
+                    <h2 class="section-title">Línea de Productos y Precios</h2>
+                    <div class="title-line"></div>
+                </div>
+                <div class="products-container">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 5rem; color: var(--rosa-principal);"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>TM SERUM Tratamiento Individual</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 1rem; color: #777;">Envase de 5ml con aplicador de alta precisión clínica.</p>
+                            <div class="product-meta">
+                                <div class="product-price">$34.99</div>
+                                <button class="btn btn-primary" style="padding:0.6rem 1.2rem; font-size:0.8rem;" onclick="agregarCotizacion('TM SERUM Individual', 34.99)">Añadir</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <i class="fa-solid fa-boxes-packing" style="font-size: 5rem; color: var(--dorado);"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Kit Dúo Mirada de Impacto</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 1rem; color: #777;">Tratamiento completo y kit de mantenimiento para 6 meses.</p>
+                            <div class="product-meta">
+                                <div class="product-price">$59.99</div>
+                                <button class="btn btn-gold" style="padding:0.6rem 1.2rem; font-size:0.8rem;" onclick="agregarCotizacion('Kit Dúo TM', 59.99)">Añadir</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR LOCALSTORAGE -->
+                <div class="cart-summary-box">
+                    <div class="cart-title-area">
+                        <h3><i class="fa-solid fa-calculator"></i> Cotizador Digital Interactivo</h3>
+                        <button class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.75rem;" onclick="limpiarCotizacion()">Borrar Todo</button>
+                    </div>
+                    <div id="cartContent"><p style="color: #999; font-style: italic;">No has agregado productos a la simulación.</p></div>
+                    <div style="display:flex; justify-content:space-between; margin-top:1.5rem; font-weight:700; font-size:1.3rem;">
+                        <span>Total Estimado:</span>
+                        <span id="cartTotal" style="color:var(--dorado);">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PUNTOS DE VENTA -->
+        <section id="puntos" class="stores-section reveal">
+            <div class="container">
+                <div class="section-title-container">
+                    <span class="section-tag">Distribución Oficial</span>
+                    <h2 class="section-title">Puntos de Venta</h2>
+                    <div class="title-line"></div>
+                </div>
+                <div class="stores-grid">
+                    <div class="store-card">
+                        <i class="fa-solid fa-store"></i>
+                        <h3>Medellín Central</h3>
+                        <p>C.C. El Tesoro - Local 245</p>
+                    </div>
+                    <div class="store-card">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <h3>Centro Dermatológico</h3>
+                        <p>Torre Médica Av. Poblado #12-40</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACTO -->
+        <section id="contacto" class="contact-section reveal">
+            <div class="container contact-wrapper">
+                <div>
+                    <h2 style="font-size:2.2rem; margin-bottom:1rem;">¿Tienes Dudas?</h2>
+                    <p>Escríbenos para recibir asesoría personalizada sobre los ciclos de crecimiento folicular de tus pestañas.</p>
+                </div>
+                <form class="contact-form" id="leadForm">
+                    <div class="form-group"><input type="text" class="form-control" placeholder="Tu Nombre" required></div>
+                    <div class="form-group"><input type="email" class="form-control" placeholder="Tu Correo" required></div>
+                    <div class="form-group"><textarea class="form-control" rows="4" placeholder="Mensaje"></textarea></div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Enviar Consulta</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 TM SERUM Cosmética Premium. Desarrollado bajo estándares UX minimalistas.</p>
+    </footer>
+
+    <!-- LÓGICA DE PROGRAMACIÓN ES6 & CAPA DE COMPORTAMIENTO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Menú móvil
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('open');
+                mobileToggle.querySelector('i').classList.toggle('fa-bars');
+                mobileToggle.querySelector('i').classList.toggle('fa-xmark');
+            });
+
+            // Header Adaptativo al Scroll
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('.main-header');
+                if(window.scrollY > 50) header.classList.add('scrolled');
+                else header.classList.remove('scrolled');
+            });
+
+            // Observador de Animación (Scroll Reveal)
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            revealElements.forEach(el => observer.observe(el));
+
+            renderizarCotizacion();
+        });
+
+        // SIMULACIÓN LOCALSTORAGE (CARRITO/COTIZADOR)
+        let dataCotizacion = JSON.parse(localStorage.getItem('tm_data')) || [];
+
+        function agregarCotizacion(nombre, precio) {
+            const index = dataCotizacion.findIndex(i => i.nombre === nombre);
+            if(index !== -1) dataCotizacion[index].cantidad++;
+            else dataCotizacion.push({ nombre, precio, cantidad: 1 });
+            
+            localStorage.setItem('tm_data', JSON.stringify(dataCotizacion));
+            renderizarCotizacion();
+        }
+
+        function limpiarCotizacion() {
+            dataCotizacion = [];
+            localStorage.removeItem('tm_data');
+            renderizarCotizacion();
+        }
+
+        function renderizarCotizacion() {
+            const box = document.getElementById('cartContent');
+            const total = document.getElementById('cartTotal');
+            if(dataCotizacion.length === 0) {
+                box.innerHTML = `<p style="color: #999; font-style: italic;">No has agregado productos a la simulación.</p>`;
+                total.innerText = '$0.00';
+                return;
+            }
+            box.innerHTML = '';
+            let suma = 0;
+            dataCotizacion.forEach(item => {
+                suma += (item.precio * item.cantidad);
+                box.innerHTML += `<div class="cart-item"><span><strong>${item.cantidad}x</strong> ${item.nombre}</span><span>$${(item.precio * item.cantidad).toFixed(2)}</span></div>`;
+            });
+            total.innerText = `$${suma.toFixed(2)}`;
+        }
+
+        // CONTROLADOR DE DESCARGA DIRECTA
+        function descargarHTML() {
+            const textoHTML = document.documentElement.outerHTML;
+            const blob = new Blob([textoHTML], { type: 'text/html' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'index.html';
+            link.click();
+        }
+    </script>
+</body>
+</html>
